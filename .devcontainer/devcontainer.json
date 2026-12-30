@@ -1,0 +1,26 @@
+{
+  "name": "rastreador_oaw_maven",
+  "dockerComposeFile": [
+    "../docker/docker-compose.yml",
+    "../docker/docker-compose.devcontainer.yml"
+  ],
+  "service": "devcontainer",
+  "runServices": ["devcontainer"],
+  // import custom certificates, if necessary (ignored if not present)
+  "postStartCommand": "bash -lc 'test -f /workspaces/rastreador-oaw/import-certs.sh && bash /workspaces/rastreador-oaw/import-certs.sh || true'",
+  "shutdownAction": "stopCompose",
+  "overrideCommand": false,
+  "workspaceFolder": "/workspaces/rastreador-oaw",
+  "remoteUser": "root",
+  "customizations": {
+    "vscode": {
+      "extensions": ["vscjava.vscode-java-pack", "mhutchie.git-graph"],
+      "settings": {
+        "java.debug.settings.console": "internalConsole",
+        "java.compile.nullAnalysis.mode": "automatic",
+        "java.configuration.updateBuildConfiguration": "automatic",
+        "java.import.gradle.enabled": false
+      }
+    }
+  }
+}

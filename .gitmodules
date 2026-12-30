@@ -1,0 +1,3 @@
+[submodule "validador"]
+	path = validador-oaw
+	url = https://github.com/ctt-gob-es/validador-oaw.git
